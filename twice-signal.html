@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TWICE - Signal (Alien Ver.)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === TEMA: RETRO SCI-FI / ESPAÇO === */
+        :root {
+            --space-bg: #0b0d17;       /* Preto Espacial */
+            --signal-blue: #0047AB;    /* Azul Royal/Navy (Uniforme) */
+            --radar-pink: #ff0055;     /* Rosa Neon (Poderes) */
+            --hologram-cyan: #00f0ff;  /* Ciano Tecnológico */
+            --alien-green: #39ff14;    /* Verde Radar */
+        }
+
+        body {
+            background-color: var(--space-bg);
+            /* Fundo de estrelas e grade */
+            background-image: 
+                radial-gradient(white 1px, transparent 1px),
+                linear-gradient(rgba(0, 240, 255, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.05) 1px, transparent 1px);
+            background-size: 50px 50px, 30px 30px, 30px 30px;
+            font-family: 'Share Tech Mono', monospace;
+            color: var(--hologram-cyan);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Scanline (TV Antiga) sobre a tela toda */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: repeating-linear-gradient(
+                0deg,
+                rgba(0, 0, 0, 0.15),
+                rgba(0, 0, 0, 0.15) 1px,
+                transparent 1px,
+                transparent 2px
+            );
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        /* === PAINEL DE CONTROLE (CONTAINER) === */
+        .ufo-interface {
+            background: rgba(11, 13, 23, 0.85);
+            border: 2px solid var(--signal-blue);
+            box-shadow: 0 0 20px var(--signal-blue), inset 0 0 30px rgba(0, 71, 171, 0.3);
+            border-radius: 10px;
+            padding: 40px;
+            margin-top: 50px;
+            position: relative;
+        }
+
+        /* Cantos tecnológicos */
+        .ufo-interface::after {
+            content: "";
+            position: absolute;
+            top: -5px; left: -5px; right: -5px; bottom: -5px;
+            border: 2px solid transparent;
+            /* Bordas apenas nos cantos */
+            background: 
+                linear-gradient(to right, var(--radar-pink) 20px, transparent 20px) top left,
+                linear-gradient(to bottom, var(--radar-pink) 20px, transparent 20px) top left,
+                linear-gradient(to left, var(--radar-pink) 20px, transparent 20px) bottom right,
+                linear-gradient(to top, var(--radar-pink) 20px, transparent 20px) bottom right;
+            background-repeat: no-repeat;
+            pointer-events: none;
+        }
+
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            color: #fff;
+            text-transform: uppercase;
+            letter-spacing: 5px;
+            text-shadow: 0 0 10px var(--hologram-cyan);
+            animation: glitch 3s infinite;
+        }
+
+        @keyframes glitch {
+            0% { text-shadow: 2px 2px var(--radar-pink), -2px -2px var(--hologram-cyan); }
+            95% { text-shadow: 2px 2px var(--radar-pink), -2px -2px var(--hologram-cyan); }
+            96% { text-shadow: -2px 2px var(--hologram-cyan), 2px -2px var(--radar-pink); transform: translate(2px, 0); }
+            98% { text-shadow: 2px -2px var(--radar-pink), -2px 2px var(--hologram-cyan); transform: translate(-2px, 0); }
+            100% { text-shadow: 2px 2px var(--radar-pink), -2px -2px var(--hologram-cyan); transform: translate(0, 0); }
+        }
+
+        /* === CAPA HOLOGRÁFICA === */
+        .hologram-frame {
+            border: 1px solid var(--hologram-cyan);
+            padding: 5px;
+            background: rgba(0, 240, 255, 0.1);
+            position: relative;
+        }
+        
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: contrast(1.2) brightness(1.1) hue-rotate(5deg);
+        }
+
+        /* Efeito de scanner passando na foto */
+        .hologram-frame::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 5px;
+            background: var(--hologram-cyan);
+            opacity: 0.7;
+            box-shadow: 0 0 10px var(--hologram-cyan);
+            animation: scan 4s linear infinite;
+            z-index: 10;
+        }
+
+        @keyframes scan {
+            0% { top: 0%; opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; opacity: 0; }
+        }
+
+        /* === TRACKLIST: TRANSMISSÃO DE DADOS === */
+        .transmission-log {
+            border-left: 2px dashed var(--signal-blue);
+            padding-left: 20px;
+        }
+
+        .track-item {
+            background: rgba(0, 71, 171, 0.1);
+            border: 1px solid var(--signal-blue);
+            margin-bottom: 10px;
+            padding: 12px 20px;
+            transition: 0.2s;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: crosshair; /* Cursor de mira */
+        }
+
+        .track-item:hover {
+            background: var(--signal-blue);
+            color: #fff;
+            box-shadow: 0 0 15px var(--signal-blue);
+            transform: scale(1.02);
+        }
+
+        .lyrics-preview {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.3s ease;
+            color: #ccc;
+            font-size: 0.85rem;
+            margin-top: 0;
+            border-top: 1px solid transparent;
+            font-family: 'Share Tech Mono', monospace;
+        }
+
+        .track-item:hover + .lyrics-container .lyrics-preview,
+        .track-item:active + .lyrics-container .lyrics-preview {
+            max-height: 200px; /* Isso requer JS ou estrutura diferente, vou simplificar para hover interno no próximo bloco */
+        }
+        
+        /* Ajuste para letras funcionarem dentro da div */
+        .track-wrapper {
+            margin-bottom: 10px;
+        }
+        .track-wrapper:hover .lyrics-preview {
+            max-height: 150px;
+            padding-top: 10px;
+            border-top: 1px dashed var(--hologram-cyan);
+            margin-top: 5px;
+        }
+
+        .status-light {
+            width: 10px; height: 10px;
+            background-color: #333;
+            border-radius: 50%;
+            margin-right: 15px;
+            box-shadow: 0 0 5px #333;
+            transition: 0.3s;
+        }
+
+        .track-wrapper:hover .status-light {
+            background-color: var(--alien-green);
+            box-shadow: 0 0 10px var(--alien-green);
+        }
+
+        .btn-teleport {
+            background: transparent;
+            border: 2px solid var(--radar-pink);
+            color: var(--radar-pink);
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            padding: 10px 30px;
+            transition: 0.3s;
+            letter-spacing: 2px;
+        }
+
+        .btn-teleport:hover {
+            background: var(--radar-pink);
+            color: white;
+            box-shadow: 0 0 20px var(--radar-pink);
+        }
+
+        /* Antenas decorativas */
+        .antenna-icon {
+            display: inline-block;
+            animation: signal-send 1s infinite;
+        }
+        @keyframes signal-send {
+            0% { opacity: 0.2; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); }
+            100% { opacity: 0.2; transform: scale(1); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            
+            <div class="col-lg-11 ufo-interface">
+                <div class="row align-items-center">
+                    
+                    <div class="col-md-5 text-center mb-5 mb-md-0">
+                        <div class="hologram-frame mx-auto w-75">
+                            <img src="signal.jpg" alt="Signal Album" class="img-fluid album-cover">
+                        </div>
+                        
+                        <h2 class="mt-4">SIGNAL</h2>
+                        <div style="color: var(--alien-green); font-size: 0.9rem;">
+                            [STATUS: RECEIVED]<br>
+                            [YEAR: 2017]
+                        </div>
+                        
+                        <div class="my-3 display-4">
+                            <span class="antenna-icon" style="animation-delay: 0s;">📡</span>
+                            <span class="antenna-icon" style="animation-delay: 0.5s;">⚡</span>
+                        </div>
+                        
+                        <p class="px-3" style="color: #aaa;">
+                            "Sending a signal... but it's not working.<br>
+                            Jirit Jirit! Jirit Jirit!"
+                        </p>
+                        
+                        <a href="twice.html" class="btn btn-teleport mt-2">ABORT MISSION</a>
+                    </div>
+
+                    <div class="col-md-7 transmission-log">
+                        <h4 class="mb-4" style="color: var(--signal-blue); text-transform: uppercase; border-bottom: 1px solid var(--signal-blue);">
+                            Incoming Data...
+                        </h4>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>01. SIGNAL</strong>
+                                </div>
+                                <span class="badge bg-primary rounded-0">TITLE</span>
+                            </div>
+                            <div class="lyrics-preview">
+                                Trying to let you know...<br>
+                                Signeul bonae, signal bonae!<br>
+                                Jirit, jirit! Jirit, jirit!
+                            </div>
+                        </div>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>02. Three Times a Day</strong>
+                                </div>
+                            </div>
+                            <div class="lyrics-preview">
+                                Harue sebeon...<br>
+                                Only sending messages three times a day?
+                            </div>
+                        </div>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>03. Only You</strong>
+                                </div>
+                            </div>
+                            <div class="lyrics-preview">
+                                Only you, only you...<br>
+                                My eyes are only looking at you.
+                            </div>
+                        </div>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>04. Hold Me Tight</strong>
+                                </div>
+                            </div>
+                            <div class="lyrics-preview">
+                                Hold me tight, don't let go.<br>
+                                Before the signal is lost.
+                            </div>
+                        </div>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>05. Eye Eye Eyes</strong>
+                                </div>
+                                <span class="badge bg-dark border border-secondary text-secondary rounded-0">Written by Jihyo/Chae</span>
+                            </div>
+                            <div class="lyrics-preview">
+                                Look into my eyes...<br>
+                                1, 2, 3, 4, 5!
+                            </div>
+                        </div>
+
+                        <div class="track-wrapper">
+                            <div class="track-item">
+                                <div class="d-flex align-items-center">
+                                    <div class="status-light"></div>
+                                    <strong>06. Someone Like Me</strong>
+                                </div>
+                            </div>
+                            <div class="lyrics-preview">
+                                Is there someone like me out there?<br>
+                                In this vast universe...
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

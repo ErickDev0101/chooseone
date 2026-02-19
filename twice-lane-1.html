@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TWICE - Lane 1 (Haunted Mansion)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Rye&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CORES: ESCURIDÃO & NEON === */
+        :root {
+            --haunted-bg: #1a0b2e;       /* Roxo quase preto */
+            --neon-orange: #ff6d00;      /* Abóbora Neon */
+            --neon-purple: #9d4edd;      /* Roxo Neon */
+            --old-gold: #c5a059;         /* Dourado envelhecido (Molduras) */
+            --wall-pattern: #24123b;     /* Cor do desenho do papel de parede */
+        }
+
+        body {
+            background-color: var(--haunted-bg);
+            /* Padrão de Papel de Parede Vitoriano (Damask Pattern em CSS) */
+            background-image: 
+                radial-gradient(circle at 50% 50%, var(--wall-pattern) 10%, transparent 11%),
+                radial-gradient(circle at 0% 0%, var(--wall-pattern) 10%, transparent 11%),
+                radial-gradient(circle at 100% 0%, var(--wall-pattern) 10%, transparent 11%),
+                radial-gradient(circle at 100% 100%, var(--wall-pattern) 10%, transparent 11%),
+                radial-gradient(circle at 0% 100%, var(--wall-pattern) 10%, transparent 11%);
+            background-size: 60px 60px;
+            color: #e0e0e0;
+            font-family: 'Playfair Display', serif;
+            min-height: 100vh;
+        }
+
+        /* Névoa no rodapé para dar clima */
+        body::after {
+            content: "";
+            position: fixed;
+            bottom: 0; left: 0; width: 100%; height: 150px;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* === O CONTAINER DA MANSÃO === */
+        .mansion-card {
+            background: rgba(20, 10, 30, 0.85); /* Vidro escuro */
+            border: 1px solid #333;
+            border-top: 5px solid var(--neon-purple); /* O toque Neon */
+            border-radius: 5px;
+            padding: 50px;
+            margin-top: 50px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.7);
+            position: relative;
+        }
+
+        /* Efeito de Teia de Aranha (sutil nos cantos com CSS) */
+        .mansion-card::before {
+            content: "";
+            position: absolute;
+            top: 0; left: 0;
+            width: 100px; height: 100px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        /* Títulos */
+        h2 {
+            font-family: 'Rye', serif;
+            color: var(--neon-orange);
+            font-size: 3rem;
+            text-shadow: 0 0 10px rgba(255, 109, 0, 0.6); /* Glow Neon */
+            animation: flicker 3s infinite; /* Efeito de luz falhando */
+        }
+
+        @keyframes flicker {
+            0%, 18%, 22%, 25%, 53%, 57%, 100% { opacity: 1; }
+            20%, 24%, 55% { opacity: 0.7; }
+        }
+
+        /* === QUADRO PENDURADO (RETRATO) === */
+        .portrait-container {
+            position: relative;
+            display: inline-block;
+            margin-top: 20px;
+        }
+
+        /* O Prego/Corrente segurando o quadro */
+        .portrait-container::before {
+            content: "";
+            position: absolute;
+            top: -40px; left: 50%;
+            width: 2px; height: 40px;
+            background: var(--old-gold);
+            transform: translateX(-50%);
+        }
+        .portrait-container::after {
+            content: "•";
+            position: absolute;
+            top: -48px; left: 50%;
+            color: var(--old-gold);
+            font-size: 30px;
+            transform: translateX(-50%);
+        }
+
+        .frame {
+            padding: 10px;
+            background: #2b1d0e; /* Madeira escura */
+            border: 2px solid var(--old-gold);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+            border-radius: 2px;
+        }
+
+        .album-cover {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            filter: sepia(30%) contrast(1.1); /* Look levemente antigo */
+            border: 1px solid #000;
+        }
+
+        /* === TRACKLIST: CORREDOR ESCURO === */
+        .track-list-area {
+            border-left: 1px solid rgba(255,255,255,0.1);
+            padding-left: 30px;
+        }
+
+        .track-item {
+            background: transparent;
+            border-bottom: 1px solid rgba(157, 78, 221, 0.3); /* Linha roxa fraca */
+            padding: 15px 10px;
+            margin-bottom: 5px;
+            transition: 0.4s;
+            position: relative;
+            cursor: default;
+        }
+
+        .track-item:hover {
+            background: linear-gradient(90deg, rgba(157, 78, 221, 0.1), transparent);
+            border-bottom-color: var(--neon-orange);
+            padding-left: 20px; /* Movimento "fantasmagórico" */
+        }
+
+        .track-number {
+            font-family: 'Rye', serif;
+            color: var(--neon-purple);
+            margin-right: 15px;
+            font-size: 1.2rem;
+        }
+
+        .track-item:hover .track-number {
+            color: var(--neon-orange);
+            text-shadow: 0 0 5px var(--neon-orange);
+        }
+
+        /* Letras (Lyrics) */
+        .lyrics-preview {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.8s ease;
+            color: #aaa;
+            font-style: italic;
+            font-size: 0.9rem;
+            margin-top: 0;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .track-item:hover .lyrics-preview {
+            max-height: 150px;
+            margin-top: 10px;
+            opacity: 0.8;
+        }
+
+        .btn-mansion {
+            margin-top: 20px;
+            border: 1px solid var(--neon-purple);
+            color: var(--neon-purple);
+            background: transparent;
+            padding: 10px 30px;
+            font-family: 'Rye', serif;
+            transition: 0.3s;
+        }
+
+        .btn-mansion:hover {
+            background: var(--neon-purple);
+            color: #fff;
+            box-shadow: 0 0 20px var(--neon-purple);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container pb-5">
+        <div class="row justify-content-center">
+            
+            <div class="col-lg-11 mansion-card">
+                <div class="row align-items-center">
+                    
+                    <div class="col-md-5 text-center mb-5 mb-md-0">
+                        
+                        <div class="portrait-container w-75">
+                            <div class="frame">
+                                <img src="TWICEcoaster.jpg" alt="TWICEcoaster Lane 1" class="img-fluid album-cover">
+                            </div>
+                        </div>
+
+                        <h2 class="mt-5">TWICEcoaster</h2>
+                        <p class="text-uppercase tracking-widest" style="letter-spacing: 5px; color: #888;">Lane 1</p>
+                        
+                        <div class="display-1 fw-bold" style="color: var(--neon-orange); text-shadow: 0 0 15px var(--neon-purple); font-family: 'Rye';">
+                            T T
+                        </div>
+                        
+                        <a href="twice.html" class="btn btn-mansion">← SAIR DA MANSÃO</a>
+                    </div>
+
+                    <div class="col-md-7 track-list-area">
+                        <h4 class="mb-4" style="color: var(--neon-purple); font-family: 'Rye';">The Playlist</h4>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">01</span>
+                                <div>
+                                    <strong class="text-light">TT</strong>
+                                    <span class="badge bg-transparent border border-light text-light ms-2" style="font-size: 0.6rem;">TITLE</span>
+                                </div>
+                            </div>
+                            <div class="lyrics-preview">
+                                I'm like TT, Just like TT...<br>
+                                Ireon nae mam moreugo neomuhae, neomuhae!
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">02</span>
+                                <strong class="text-light">1 to 10</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                1 to 10, neoui modeun geol...<br>
+                                Haru jongil neoman saenggakhae
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">03</span>
+                                <strong class="text-light">Ponytail</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                Hey boy! Look at me!<br>
+                                Siwonhage meoril mukgo
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">04</span>
+                                <strong class="text-light">Jelly Jelly</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                Oh my Jelly Jelly...<br>
+                                Oh my Jelly Jelly
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">05</span>
+                                <strong class="text-light">Pit-A-Pat</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                Pit-A-Pat, Pinky Pinky...<br>
+                                Nae mami ttwigo isseo
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">06</span>
+                                <strong class="text-light">Next Page</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                Next Page...<br>
+                                Neowa naui iyagi
+                            </div>
+                        </div>
+
+                        <div class="track-item">
+                            <div class="d-flex align-items-center">
+                                <span class="track-number">07</span>
+                                <strong class="text-light">One in a Million</strong>
+                            </div>
+                            <div class="lyrics-preview">
+                                One in a million...<br>
+                                Mideobwayo geudaen teukbyeolhan geol
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>

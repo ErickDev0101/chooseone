@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TWICE - What Is Love?</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Varela+Round&family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === PALETA WHAT IS LOVE (Baseada na sua imagem de referência) === */
+        :root {
+            --wil-pink-bg: #ffa6c9;    /* Rosa chiclete do fundo */
+            --wil-pink-light: #ffd1e3; /* Rosa mais claro para o gradiente */
+            --wil-red-heart: #e83e65;  /* Vermelho/Rosa escuro para textos e corações */
+            --wil-white: #ffffff;
+        }
+
+        body {
+            /* Gradiente limpo e em tela cheia igual ao seu The Story Begins */
+            background: linear-gradient(135deg, var(--wil-pink-bg) 0%, var(--wil-pink-light) 100%);
+            font-family: 'Quicksand', sans-serif;
+            color: var(--wil-red-heart);
+            min-height: 100vh;
+            display: flex;
+            align-items: center; /* Centraliza o conteúdo verticalmente */
+            padding: 40px 0;
+        }
+
+        /* === ÁREA DA CAPA (Esquerda) === */
+        .cover-section {
+            text-align: center;
+        }
+
+        .album-cover {
+            width: 100%;
+            max-width: 450px; /* Capa gigante como no seu print */
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(232, 62, 101, 0.2);
+            margin-bottom: 30px;
+            background-color: var(--wil-white);
+            padding: 10px; /* Borda branca fina em volta da imagem */
+        }
+
+        .album-title {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--wil-red-heart);
+            margin-bottom: 5px;
+        }
+
+        .album-info {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            font-weight: 500;
+        }
+
+        /* === ÁREA DA TRACKLIST (Direita) === */
+        /* Inspirado no coração pontilhado da imagem do Google */
+        .tracklist-container {
+            background-color: var(--wil-white);
+            border-radius: 30px;
+            padding: 40px;
+            box-shadow: 0 15px 35px rgba(232, 62, 101, 0.1);
+            /* A borda pontilhada que remete ao teaser oficial! */
+            border: 4px dotted var(--wil-pink-bg);
+            position: relative;
+        }
+
+        /* Detalhe de coração no topo da tracklist */
+        .tracklist-container::before {
+            content: "♥";
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--wil-pink-bg);
+            color: var(--wil-white);
+            font-size: 1.5rem;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 4px solid var(--wil-pink-light);
+        }
+
+        .track-item {
+            display: flex;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 2px dashed var(--wil-pink-light);
+            transition: all 0.3s ease;
+        }
+
+        .track-item:last-child {
+            border-bottom: none;
+        }
+
+        .track-item:hover {
+            transform: translateX(10px);
+            color: var(--wil-pink-bg);
+        }
+
+        .track-number {
+            font-family: 'Varela Round', sans-serif;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--wil-pink-bg);
+            width: 40px;
+        }
+
+        .track-title {
+            flex-grow: 1;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .badge-title {
+            background-color: var(--wil-red-heart);
+            color: var(--wil-white);
+            font-size: 0.7rem;
+            padding: 4px 8px;
+            border-radius: 20px;
+            margin-left: 10px;
+            vertical-align: middle;
+        }
+
+        .btn-back {
+            background-color: transparent;
+            color: var(--wil-red-heart);
+            border: 2px solid var(--wil-red-heart);
+            padding: 10px 30px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .btn-back:hover {
+            background-color: var(--wil-red-heart);
+            color: var(--wil-white);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-5 cover-section mb-5 mb-lg-0">
+                <img src="wil.jpg" alt="What Is Love?" class="album-cover img-fluid">
+                
+                <h1 class="album-title">What Is Love?</h1>
+                <p class="album-info">5th Mini Album • 2018</p>
+                
+                <a href="twice.html" class="btn-back">← Voltar para Discografia</a>
+            </div>
+
+            <div class="col-lg-6 offset-lg-1">
+                <div class="tracklist-container">
+                    
+                    <div class="track-item">
+                        <div class="track-number">01</div>
+                        <div class="track-title">
+                            What is Love? <span class="badge-title">TITLE</span>
+                        </div>
+                        <div>♥</div>
+                    </div>
+
+                    <div class="track-item">
+                        <div class="track-number">02</div>
+                        <div class="track-title">SWEET TALKER</div>
+                        <div style="color: var(--wil-pink-light);">♥</div>
+                    </div>
+
+                    <div class="track-item">
+                        <div class="track-number">03</div>
+                        <div class="track-title">HO!</div>
+                        <div style="color: var(--wil-pink-light);">♥</div>
+                    </div>
+
+                    <div class="track-item">
+                        <div class="track-number">04</div>
+                        <div class="track-title">DEJAVU</div>
+                        <div style="color: var(--wil-pink-light);">♥</div>
+                    </div>
+
+                    <div class="track-item">
+                        <div class="track-number">05</div>
+                        <div class="track-title">SAY YES</div>
+                        <div style="color: var(--wil-pink-light);">♥</div>
+                    </div>
+
+                    <div class="track-item">
+                        <div class="track-number">06</div>
+                        <div class="track-title">STUCK <span class="text-muted fs-6 fw-normal">(CD Only)</span></div>
+                        <div style="color: var(--wil-pink-light);">♥</div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

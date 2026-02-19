@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TWICE - YES or YES (Tarot Reading Ver.)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700;900&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === PALETA TAROT MÍSTICO & NEON === */
+        :root {
+            --tarot-gold: #d4af37;     /* Dourado Envelhecido */
+            --tarot-purple: #6a0dad;   /* Roxo Mágico Profundo */
+            --tarot-red: #ff003c;      /* Vermelho Destino Neon */
+            --tarot-dark: #0f0514;     /* Fundo Noturno Quase Preto */
+            --tarot-card-bg: #1a0b24;  /* Fundo das Cartas */
+            --light-text: #e0d0ff;     /* Texto Claro com toque lilás */
+        }
+
+        body {
+            background-color: var(--tarot-dark);
+            background-image: radial-gradient(circle at 50% 0%, rgba(106, 13, 173, 0.3) 0%, transparent 70%);
+            font-family: 'Poppins', sans-serif;
+            color: var(--light-text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 0;
+            overflow-x: hidden;
+        }
+
+        /* === ESQUERDA: A CARTA MESTRA (CAPA) === */
+        .cover-section {
+            text-align: center;
+            position: relative;
+        }
+
+        .tarot-frame-container {
+            display: inline-block;
+            position: relative;
+            padding: 12px;
+            background: linear-gradient(45deg, var(--tarot-gold), var(--tarot-purple), var(--tarot-red), var(--tarot-gold));
+            background-size: 300% 300%;
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(106, 13, 173, 0.5);
+            animation: border-flow 5s ease infinite;
+            margin-bottom: 30px;
+        }
+
+        @keyframes border-flow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .album-cover {
+            width: 100%;
+            max-width: 420px;
+            border-radius: 15px;
+            border: 3px solid var(--tarot-dark);
+        }
+
+        .mystic-title {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--tarot-gold);
+            text-shadow: 2px 2px 0px var(--tarot-purple), 0 0 15px var(--tarot-red);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .album-info {
+            font-size: 1.1rem;
+            color: var(--tarot-purple);
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        /* === DIREITA: A TIRAGEM DAS CARTAS (TRACKLIST) === */
+        .tracklist-container {
+            padding: 20px;
+            position: relative;
+        }
+
+        .tracklist-header {
+            text-align: center;
+            font-family: 'Cinzel Decorative', cursive;
+            color: var(--tarot-gold);
+            margin-bottom: 30px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .track-card {
+            display: flex;
+            align-items: center;
+            padding: 15px 25px;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--tarot-card-bg), rgba(26, 11, 36, 0.5));
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            border-radius: 15px;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .track-card:hover {
+            background: linear-gradient(to right, var(--tarot-purple), var(--tarot-card-bg));
+            border-color: var(--tarot-gold);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 10px 25px rgba(106, 13, 173, 0.6), inset 0 0 15px var(--tarot-gold);
+        }
+
+        .tarot-number {
+            font-family: 'Cinzel Decorative', cursive;
+            font-size: 1.6rem;
+            font-weight: 900;
+            color: rgba(212, 175, 55, 0.6);
+            width: 55px;
+            transition: 0.4s;
+            flex-shrink: 0;
+        }
+
+        .track-card:hover .tarot-number {
+            color: var(--tarot-gold);
+            text-shadow: 0 0 10px var(--tarot-gold);
+        }
+
+        /* Contêiner de Texto (Título + Letra) */
+        .track-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .track-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--light-text);
+            transition: 0.4s;
+        }
+        
+        .track-card:hover .track-title {
+             color: white;
+        }
+
+        /* === A MENSAGEM DO ORÁCULO (LETRAS ESCONDIDAS) === */
+        .track-lyrics {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.5s ease;
+            font-size: 0.85rem;
+            color: var(--tarot-gold);
+            font-style: italic;
+        }
+
+        .track-card:hover .track-lyrics {
+            max-height: 80px; /* Expande para mostrar o texto */
+            opacity: 1;
+            margin-top: 8px;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.4);
+        }
+
+        .tarot-icon {
+            font-size: 1.8rem;
+            opacity: 0.4;
+            transition: all 0.5s ease;
+            color: var(--tarot-purple);
+            flex-shrink: 0;
+            margin-left: 15px;
+        }
+
+        .track-card:hover .tarot-icon {
+            opacity: 1;
+            color: var(--tarot-red);
+            filter: drop-shadow(0 0 10px var(--tarot-red));
+            transform: rotate(15deg) scale(1.1);
+        }
+
+        .badge-fate {
+            background: linear-gradient(45deg, var(--tarot-red), var(--tarot-purple));
+            color: #fff;
+            font-size: 0.7rem;
+            padding: 5px 12px;
+            border-radius: 20px;
+            margin-left: 10px;
+            vertical-align: middle;
+            box-shadow: 0 0 15px var(--tarot-red);
+            font-family: 'Cinzel Decorative', sans-serif;
+            border: 1px solid var(--tarot-gold);
+        }
+
+        .btn-oracle {
+            background: transparent;
+            color: var(--tarot-gold);
+            border: 2px solid var(--tarot-gold);
+            padding: 12px 40px;
+            border-radius: 50px;
+            font-weight: 700;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 25px;
+            transition: 0.3s;
+            font-family: 'Cinzel Decorative', cursive;
+            letter-spacing: 1px;
+        }
+
+        .btn-oracle:hover {
+            background: linear-gradient(45deg, var(--tarot-gold), var(--tarot-red));
+            border-color: transparent;
+            color: var(--tarot-dark);
+            box-shadow: 0 0 30px var(--tarot-red);
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="row align-items-center">
+            
+            <div class="col-lg-5 cover-section mb-5 mb-lg-0">
+                <div class="tarot-frame-container">
+                    <img src="yoy.jpg" alt="YES or YES" class="album-cover img-fluid">
+                </div>
+                
+                <h1 class="mystic-title">YES or YES</h1>
+                <p class="album-info">The 6th Mini Album • Fate is Set</p>
+                
+                <div class="mt-4 fst-italic opacity-75" style="color: var(--tarot-gold);">
+                    "Você tem duas escolhas...<br>Não importa qual, a resposta é SIM."
+                </div>
+                
+                <a href="twice.html" class="btn-oracle">← Fechar o Oráculo</a>
+            </div>
+
+            <div class="col-lg-6 offset-lg-1">
+                <div class="tracklist-container">
+                    
+                    <div class="tracklist-header">✦ A Leitura do Destino ✦</div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">I</div>
+                        <div class="track-content">
+                            <div class="track-title">YES or YES <span class="badge-fate">THE FATE</span></div>
+                            <div class="track-lyrics">
+                                "Hanaman seontaekhae eoseo YES or YES!"<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Apenas escolha uma, rápido... SIM ou SIM!)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">☀</div> 
+                    </div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">II</div>
+                        <div class="track-content">
+                            <div class="track-title">SAY YOU LOVE ME</div>
+                            <div class="track-lyrics">
+                                "Gidarigiman haneun geon nae seonggyeoge an maseo..."<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Apenas esperar não faz o meu tipo...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">💞</div> 
+                    </div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">III</div>
+                        <div class="track-content">
+                            <div class="track-title">LALALA</div>
+                            <div class="track-lyrics">
+                                "Sori nae eojjeomyeon, da irueojilji molla Lalala..."<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Faça barulho, talvez tudo se torne realidade...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">🌟</div> 
+                    </div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">IV</div>
+                        <div class="track-content">
+                            <div class="track-title">YOUNG & WILD</div>
+                            <div class="track-lyrics">
+                                "Urineun young & wild, geunyang jeulgyeobwa..."<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Nós somos jovens e selvagens, apenas aproveite...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">🔥</div>
+                    </div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">V</div>
+                        <div class="track-content">
+                            <div class="track-title">SUNSET</div>
+                            <div class="track-lyrics">
+                                "Jeo noeulcheoreom tteugeopge taoreuneun nae mam..."<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Meu coração está queimando como aquele pôr do sol...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">🌅</div> 
+                    </div>
+
+                    <div class="track-card">
+                        <div class="tarot-number">VI</div>
+                        <div class="track-content">
+                            <div class="track-title">AFTER MOON</div>
+                            <div class="track-lyrics">
+                                "Achimi wado dalbicci uril bichwojul geoya..."<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Mesmo que a manhã chegue, a luz da lua brilhará sobre nós...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">🌙</div>
+                    </div>
+
+                    <div class="track-card" style="border-bottom: 2px solid rgba(212, 175, 55, 0.3);">
+                        <div class="tarot-number">VII</div>
+                        <div class="track-content">
+                            <div class="track-title">BDZ <span class="text-muted fw-normal fs-6">(Korean Ver.)</span></div>
+                            <div class="track-lyrics">
+                                "Buldojeocheoreom milgo naga, like a tank, like a soldier!"<br>
+                                <span style="font-size: 0.75rem; opacity: 0.8;">(Siga em frente como um trator, como um tanque...)</span>
+                            </div>
+                        </div>
+                        <div class="tarot-icon">🎯</div> 
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

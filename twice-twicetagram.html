@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>TWICE - Twicetagram (Social Ver.)</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* === CORES INSTA-VIBE === */
+        :root {
+            /* Gradiente da Marca */
+            --insta-gradient: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            --app-bg: #fafafa;
+            --app-border: #dbdbdb;
+            --link-blue: #0095f6;
+            --like-red: #ed4956;
+        }
+
+        body {
+            background: var(--insta-gradient);
+            background-attachment: fixed;
+            font-family: 'Open Sans', sans-serif;
+            color: #262626;
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        /* === CONTAINER DO APP === */
+        .app-container {
+            background-color: #fff;
+            max-width: 600px; /* Largura de celular/tablet */
+            margin: 50px auto;
+            border-radius: 3px; /* Bordas levemente arredondadas como na web */
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            overflow: hidden;
+            border: 1px solid var(--app-border);
+        }
+
+        /* Cabeçalho do Perfil */
+        .profile-header {
+            padding: 30px;
+            border-bottom: 1px solid var(--app-border);
+            display: flex;
+            align-items: center;
+        }
+
+        /* Foto de Perfil com Anel de Story */
+        .profile-pic-container {
+            position: relative;
+            margin-right: 30px;
+            flex-shrink: 0;
+        }
+
+        .story-ring {
+            padding: 4px;
+            background: var(--insta-gradient);
+            border-radius: 50%;
+        }
+
+        .album-cover {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 3px solid #fff; /* Borda branca interna */
+            object-fit: cover;
+        }
+
+        /* Info do Perfil */
+        .username {
+            font-size: 1.8rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            font-family: 'Open Sans', sans-serif;
+        }
+
+        .btn-follow {
+            background-color: var(--link-blue);
+            color: white;
+            border: none;
+            padding: 5px 20px;
+            border-radius: 4px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+        .btn-follow:hover { background-color: #0074cc; color: white; }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            font-size: 1rem;
+            margin-top: 15px;
+        }
+        .stats strong { font-weight: 700; }
+
+        /* Bio */
+        .bio {
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+        .hashtag { color: #00376b; }
+
+        /* === TRACKLIST (POSTS) === */
+        .feed-controls {
+            display: flex;
+            justify-content: center;
+            border-bottom: 1px solid var(--app-border);
+            padding: 10px;
+            gap: 50px;
+            color: #8e8e8e;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+        .active-tab { color: #262626; border-top: 1px solid #262626; margin-top: -11px; padding-top: 11px; }
+
+        .track-item {
+            padding: 15px 20px;
+            border-bottom: 1px solid #efefef;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            transition: 0.2s;
+            cursor: pointer;
+        }
+
+        .track-item:hover {
+            background-color: #fafafa;
+        }
+
+        .track-info { display: flex; align-items: center; }
+        .track-number { color: #8e8e8e; margin-right: 15px; width: 20px; font-weight: 600; }
+        .track-title { font-weight: 600; font-size: 0.95rem; }
+
+        /* Botão de Like (Coração) */
+        .like-btn {
+            color: #262626;
+            font-size: 1.2rem;
+            transition: 0.2s;
+        }
+        .track-item:hover .like-btn {
+            transform: scale(1.2);
+            color: var(--like-red);
+        }
+
+        /* Lyrics estilo Legenda */
+        .caption-area {
+            max-height: 0;
+            overflow: hidden;
+            transition: 0.4s ease;
+            background: #fff;
+            padding: 0 20px;
+            font-size: 0.9rem;
+            color: #262626;
+        }
+        
+        .track-item:hover + .caption-area {
+            max-height: 200px;
+            padding-top: 10px;
+            padding-bottom: 15px;
+        }
+
+        /* Logo Twicetagram no topo (estilo logo do app) */
+        .app-logo-area {
+            text-align: center;
+            padding: 15px;
+            border-bottom: 1px solid var(--app-border);
+            background: #fff;
+        }
+        .logo-font {
+            font-family: 'Lobster', cursive;
+            font-size: 1.8rem;
+            color: #262626;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        
+        <div class="app-logo-area">
+            <span class="logo-font">Twicetagram</span>
+        </div>
+
+        <div class="profile-header">
+            <div class="profile-pic-container">
+                <div class="story-ring">
+                    <img src="twicetagram.jpg" alt="Profile" class="album-cover">
+                </div>
+            </div>
+            
+            <div class="profile-info w-100">
+                <div class="d-flex align-items-center justify-content-between mb-3">
+                    <div class="username mb-0">twicetagram_official</div>
+                    <a href="twice.html" class="btn-follow">Seguir</a>
+                </div>
+                
+                <div class="stats">
+                    <span><strong>13</strong> posts</span>
+                    <span><strong>10.3M</strong> followers</span>
+                    <span><strong>9</strong> following</span>
+                </div>
+                
+                <div class="bio">
+                    <strong>TWICE (트와이스)</strong><br>
+                    1st Full Album "Twicetagram" 📸<br>
+                    Me likey likey likey ❤️<br>
+                    <span class="hashtag">#TWICE #LIKEY #Twicetagram</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="feed-controls">
+            <span class="active-tab text-uppercase">POSTS</span>
+            <span class="text-uppercase">TAGGED</span>
+        </div>
+
+        <div class="feed-list">
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">1</span>
+                    <span class="track-title">LIKEY (Title)</span>
+                </div>
+                <div class="like-btn">♥</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Seollem me likey, me likey likey likey<br>
+                Me likey likey likey<br>
+                Dugeundugeun dugeun (Heart, heart)
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">2</span>
+                    <span class="track-title">TURTLE (거북이)</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Pungseoncheoreom bupureo<br>
+                Teojil geotman gata
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">3</span>
+                    <span class="track-title">MISSING U</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Naege niga eopdaneun ge<br>
+                Ajik silgami an na
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">4</span>
+                    <span class="track-title">WOW</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> O-o-o-o-o-oh! Wow!<br>
+                Sangsanghaji motal Mystery
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">5</span>
+                    <span class="track-title">FFW</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Fast Forward...<br>
+                Sigan-eul dallyeo neoege
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">6</span>
+                    <span class="track-title">DING DONG</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Ding dong! The bell rings.<br>
+                Is it you?
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">7</span>
+                    <span class="track-title">24/7</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> 24/7 all day...<br>
+                Thinking about it.
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">8</span>
+                    <span class="track-title">LOOK AT ME (날 바라바라봐)</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Nal barabarabwa!<br>
+                Look at me now!
+            </div>
+
+             <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">9</span>
+                    <span class="track-title">ROLLIN'</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> I can't handle it!<br>
+                Rollin' Rollin' Rollin'
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">10</span>
+                    <span class="track-title">LOVE LINE</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Connected by a love line.
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">11</span>
+                    <span class="track-title">DON'T GIVE UP (힘내!)</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Don't give up, baby!<br>
+                Himnae!
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">12</span>
+                    <span class="track-title">YOU IN MY HEART (널 내게 담아)</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Neol naege dama...<br>
+                Keep you in my heart.
+            </div>
+
+            <div class="track-item">
+                <div class="track-info">
+                    <span class="track-number">13</span>
+                    <span class="track-title">JALJAYO GOOD NIGHT (잘자요 굿나잇)</span>
+                </div>
+                <div class="like-btn">♡</div>
+            </div>
+            <div class="caption-area">
+                <strong>twicetagram_official</strong> Jaljayo good night...<br>
+                Sweet dreams.
+            </div>
+
+        </div>
+
+    </div>
+
+</body>
+</html>
